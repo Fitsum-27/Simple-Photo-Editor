@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Image Editor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    
+    <div class="wrapper">
+        <nav class="navigation">
+            <div class="logo-container">
+                <img src="assets/SPELogo.png" alt="SPE Logo" class="logo">
+            </div>
+            <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <div class="nav-links" id="nav-links">
+                <button id="nav-home" class="nav-btn active">Home</button>
+                <button id="nav-register" class="nav-btn">Register</button>
+                <button id="nav-about" class="nav-btn">About Us</button>
+            </div>
+        </nav>
+
+        <div id="landing-view" class="view-section">
+            <div class="landing-content">
+                <div class="landing-text">
+                    <h1>Online photo editor for every one</h1>
+                    <p>Simple, fast, and free image editing tool directly in your browser. Adjust blur, contrast, hue, and more with ease.</p>
+                    <button id="start-editor-btn" class="action-btn">Edit Photo</button>
+                </div>
+                <div class="landing-image">
+                    <img src="assets/websiteImage.png" alt="Photo Editor Preview">
+                </div>
+            </div>
+        </div>
+
+        <div id="editor-view" class="view-section hidden">
+            <div class="editor">
+                <div class="filter">
+                    <div class="label-row">
+                        <label for="blur">Blur</label>
+                        <input type="number" id="blur-val" value="0" step="0.1" min="0" max="5">
+                    </div>
+                    <input type="range" min="0" max="5" value="0" step="0.1" id="blur">
+                </div>  
+                
+                <div class="filter">
+                    <div class="label-row">
+                        <label for="contrast">Contrast</label>
+                        <input type="number" id="contrast-val" value="100" min="0" max="200">
+                    </div>
+                    <input type="range" min="0" max="200" value="100"  id="contrast">
+                </div>   
+                
+                <div class="filter">
+                    <div class="label-row">
+                        <label for="hue-rotate">Hue-Rotate</label>
+                        <input type="number" id="hue-rotate-val" value="0" min="0" max="360">
+                    </div>
+                    <input type="range" min="0" max="360" value="0"  id="hue-rotate">
+                </div> 
+
+                <div class="filter">
+                    <div class="label-row">
+                        <label for="sepia">Sepia</label>
+                        <input type="number" id="sepia-val" value="0" min="0" max="100">
+                    </div>
+                    <input type="range" min="0" max="100" value="0"  id="sepia">
+                </div> 
+                
+                <div class="flip-buttons">
+                    <div class="flip-option">
+                        <input type="radio" name="flip" id="no-flip" checked>
+                        <label for="no-flip">No Flip</label>
+                    </div>
+
+                    <div class="flip-option">
+                        <input type="radio" name="flip" id="flip-x">
+                        <label for="flip-x">Flip Horizontal</label>
+                    </div>
+
+                    <div class="flip-option">
+                        <input type="radio" name="flip" id="flip-y">
+                        <label for="flip-y">Flip Vertical</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result">
+                <figure class="image-container">
+                    <img id="chosen-image">
+                </figure>
+                <input type="file" id="upload-button" accept="image/*">
+                <label for="upload-button">Choose an Image</label>
+                <button id="download-button">Download Image</button>
+            </div>
+        </div>
+
+        <div id="about-view" class="view-section hidden">
+            <h2>About Us</h2>
+            <div class="about-content">
+                <p>This photo mini Photo editor app was developed by University of Gondar College of Informatics department of information science students.</p>
+            </div>
+
+            <div class="contact-section">
+                <h3>Contact Us</h3>
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label for="contact-name">Name</label>
+                        <input type="text" id="contact-name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email">Email</label>
+                        <input type="email" id="contact-email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-message">Message</label>
+                        <textarea id="contact-message" rows="4" placeholder="Your Message" required></textarea>
+                    </div>
+                    <button type="submit" class="action-btn">Send Message</button>
+                    <div id="contact-success" class="success-message hidden">Message Sent!</div>
+                </form>
+            </div>
+        </div>
+
+        <div id="form-view" class="view-section hidden">
+            <form id="registration-form" novalidate>
+                <h2>User Registration</h2>
+                
+                <div class="form-group">
+                    <label for="fullname">Full Name</label>
+                    <input type="text" id="fullname" name="fullname" placeholder="John Doe" required>
+                    <span class="error-message" id="error-fullname"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                    <span class="error-message" id="error-email"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="123-456-7890" required>
+                    <span class="error-message" id="error-phone"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="********" required>
+                    <span class="error-message" id="error-password"></span>
+                    <small>Min 8 chars, 1 uppercase, 1 number</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob" name="dob" required>
+                    <span class="error-message" id="error-dob"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="city">City</label>
+                    <select id="city" name="city" required>
+                        <option value="">Select City</option>
+                        <option value="us">Addis Ababa</option>
+                        <option value="uk">Bahir Dar</option>
+                        <option value="ca">Gondar</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <span class="error-message" id="error-city"></span>
+                </div>
+
+                <div class="form-group radio-group">
+                    <label>Gender:</label>
+                    <div class="radio-options">
+                        <input type="radio" id="male" name="gender" value="male" required>
+                        <label for="male">Male</label>
+                        <input type="radio" id="female" name="gender" value="female">
+                        <label for="female">Female</label>
+                    </div>
+                    <span class="error-message" id="error-gender"></span>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">I agree to the Terms & Conditions</label>
+                    <span class="error-message" id="error-terms"></span>
+                </div>
+
+                <button type="submit" id="submit-btn">Register</button>
+                <div id="form-success" class="success-message hidden">Registration Successful!</div>
+            </form>
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+    <footer>
+        <p>&copy; 2026 Simple Photo Editor App. All rights reserved.</p>
+    </footer>
+</body>
+</html>
